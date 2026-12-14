@@ -3,100 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Analysis</title>
+<title>Chess Coach</title>
+<link rel="stylesheet" href="vendor/chessground/chessground.base.css">
+<link rel="stylesheet" href="vendor/chessground/chessground.brown.css">
+<link rel="stylesheet" href="vendor/chessground/chessground.cburnett.css">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="pieces/wN.svg">
 </head>
 <body>
-<main class="layout">
+<header class="topbar">
+  <strong class="brand">Chess Coach</strong>
+  <nav class="tabs">
+    <button id="tabAnalyze" class="active">Analyze</button>
+    <button id="tabTrain">Train <span id="dueBadge" class="badge" hidden></span></button>
+  </nav>
+  <span class="spacer"></span>
+  <button id="btnImport">Import PGN / FEN</button>
+  <button id="btnExport" title="Copy this game as PGN">Copy PGN</button>
+  <select id="boardTheme" title="Board colours">
+    <option value="brown">Brown board</option>
+    <option value="green">Green board</option>
+    <option value="blue">Blue board</option>
+    <option value="grey">Grey board</option>
+  </select>
+  <button id="btnTheme" title="Light or dark">◐</button>
+</header>
 
-  <!-- ============ board column ============ -->
+<div id="banner" class="banner" hidden></div>
+
+<main class="layout">
   <section class="board-col">
     <div class="board-wrap">
-      <div class="eval-bar" id="evalBar" title="Evaluation">
-        <div class="eval-bar-white" id="evalBarWhite"></div>
-        <span class="eval-bar-label" id="evalBarLabel"></span>
+      <div class="eval-bar" id="evalBar" title="Who is winning">
+        <div class="eval-fill" id="evalFill"></div>
+        <span id="evalLabel"></span>
       </div>
-      <div class="board-box" id="boardBox">
-        <div class="board" id="board"></div>
-        <svg class="shapes-svg" id="shapesSvg" viewBox="0 0 8 8"></svg>
+      <div class="board-box">
+        <div id="board"></div>
+        <div id="promo" class="promo" hidden></div>
       </div>
     </div>
+    <div class="nav">
+      <button id="btnStart" title="Start (Home)">⏮</button>
+      <button id="btnPrev" title="Back (←)">◀</button>
+      <button id="btnNext" title="Forward (→)">▶</button>
+      <button id="btnEnd" title="End (End)">⏭</button>
+      <button id="btnFlip" title="Flip board (f)">⇅</button>
+      <button id="btnNew">New game</button>
+    </div>
+    <div id="status" class="status"></div>
+  </section>
 
-    <div class="controls">
-      <div class="nav-buttons">
-        <button id="btnStart" title="First move (Home)">&#x23EE;</button>
-        <button id="btnPrev" title="Previous (&larr;)">&#x25C0;</button>
-        <button id="btnNext" title="Next (&rarr;)">&#x25B6;</button>
-        <button id="btnEnd" title="Last move (End)">&#x23ED;</button>
-        <button id="btnFlip" title="Flip board (f)">&#x21C5;</button>
-        <button id="btnReset" title="New game">New</button>
+  <section class="side-col" id="analyzeSide">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Engine</h2>
+        <label class="check"><input type="checkbox" id="engineOn" checked> on</label>
       </div>
-      <div class="fen-row">
-        <input id="fenInput" type="text" spellcheck="false"
-               placeholder="Paste FEN and press Enter to load position">
-        <button id="btnLoadFen">Load</button>
+      <ol id="lines" class="lines"></ol>
+    </div>
+    <div class="panel grow">
+      <div class="panel-head"><h2>Moves</h2></div>
+      <div id="moves" class="moves"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Game review</h2>
+        <select id="reviewSide" title="Whose mistakes become puzzles">
+          <option value="both">Puzzles: both sides</option>
+          <option value="white">Puzzles: White</option>
+          <option value="black">Puzzles: Black</option>
+          <option value="none">No puzzles</option>
+        </select>
+        <button id="btnReview">Review</button>
       </div>
-      <div class="settings-row">
-        <label>Theme
-          <select id="uiThemeSelect">
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-          </select>
-        </label>
-        <label>Board
-          <select id="boardThemeSelect">
-            <option value="brown">Brown</option>
-            <option value="green">Green</option>
-            <option value="blue">Blue</option>
-            <option value="purple">Purple</option>
-            <option value="grey">Grey</option>
-          </select>
-        </label>
-        <span class="hint">Right-click: circle · right-drag: arrow (Shift=red, Alt=blue, Ctrl=yellow)</span>
-      </div>
-      <div class="status" id="status"></div>
+      <svg id="graph" class="graph" viewBox="0 0 100 40" preserveAspectRatio="none" hidden></svg>
+      <div id="reviewText" class="note">Finds your mistakes and turns them into puzzles.</div>
     </div>
   </section>
 
-  <!-- ============ analysis column ============ -->
-  <section class="analysis-col">
-    <div class="panel analysis-panel">
-      <div class="panel-header">
-        <span class="panel-title">Analysis</span>
-        <select id="engineSelect" title="Engine"></select>
-      </div>
-      <div class="engine-stats" id="engineStats">&nbsp;</div>
-      <ol class="engine-lines" id="engineLines"></ol>
+  <section class="side-col" id="trainSide" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Puzzle from your games</h2></div>
+      <div id="puzzle" class="pad"></div>
     </div>
-
-    <div class="panel moves-panel">
-      <div class="panel-header"><span class="panel-title">Moves</span></div>
-      <div class="move-list" id="moveList"></div>
+    <div class="panel grow">
+      <div class="panel-head"><h2>Progress</h2></div>
+      <div id="stats" class="pad"></div>
     </div>
   </section>
 
-  <!-- ============ chat column ============ -->
-  <section class="chat-col panel">
-    <div class="panel-header">
-      <span class="panel-title">Coach</span>
-      <select id="modelSelect" title="Ollama model"></select>
+  <section class="coach-col panel">
+    <div class="panel-head">
+      <h2>Coach</h2>
+      <select id="level" title="Your level">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate" selected>Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+      <select id="model" title="Ollama model"></select>
     </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="chat-hint">Ask about the position — the current FEN, move
-        history and engine lines are sent along automatically.</div>
+    <div id="chat" class="chat">
+      <p class="note">Make a move, then ask the coach about it. Use <b>Think first</b> to
+        practise finding the idea yourself before you see the answer.</p>
     </div>
-    <div class="quick-prompts">
-      <button data-prompt="Why is the engine's top move the best move here? Explain the idea behind it.">Why is this best?</button>
-      <button data-prompt="Was the last move played a good move? If it is bad, explain why and what was better.">Rate last move</button>
-      <button data-prompt="What are the plans for both sides in this position?">Plans?</button>
+    <div id="thinkForm" class="think" hidden></div>
+    <div class="quick">
+      <button data-task="explain">Explain last move</button>
+      <button data-task="best">Best move?</button>
+      <button data-task="plans">Plans</button>
+      <button id="btnThink" class="accent">Think first</button>
     </div>
-    <form class="chat-input-row" id="chatForm">
-      <textarea id="chatInput" rows="2" placeholder="Ask the coach… (Enter to send, Shift+Enter for newline)"></textarea>
-      <button type="submit" id="chatSend">Send</button>
+    <form id="chatForm" class="ask">
+      <textarea id="question" rows="2" placeholder="Ask anything, e.g. “Why not Nf3?”"></textarea>
+      <button type="submit" id="send" class="accent">Send</button>
     </form>
+    <label class="check deep"><input type="checkbox" id="deep"> Let the model think longer (slower)</label>
   </section>
-
 </main>
-<script src="app.js"></script>
+
+<dialog id="importDialog">
+  <form method="dialog">
+    <h2>Import a game or position</h2>
+    <p class="note">Paste a PGN (from lichess, chess.com, …) or a FEN.</p>
+    <textarea id="importText" rows="10" spellcheck="false"></textarea>
+    <input type="file" id="importFile" accept=".pgn,text/plain">
+    <p id="importError" class="error"></p>
+    <div class="row">
+      <button value="cancel">Cancel</button>
+      <button type="button" id="importGo" class="accent">Load</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

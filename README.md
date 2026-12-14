@@ -1,135 +1,113 @@
-# Chess Analysis GUI
+# Chess Coach
 
-A self-hosted, lichess-style analysis board that combines classical engine
-analysis with LLM-powered explanations — fully local, no accounts, no cloud.
-
-Play through openings or load any position, watch a UCI engine's top five
-candidate moves update live, and ask a local LLM *why* a move is good or bad —
-with the engine's actual lines injected into the prompt so answers are grounded
-in real analysis instead of hallucinated variations.
-
-## Features
-
-- **Interactive board** — drag & drop or click-to-move, legal-move hints,
-  last-move / check highlights, promotion picker, board flipping, keyboard
-  navigation (arrow keys, Home/End)
-- **Live engine analysis** — continuous (infinite) MultiPV analysis of the
-  currently viewed position; top 5 lines with centipawn/mate evaluations, an
-  eval bar, and depth/nodes/nps stats; click any line to play its first move
-- **Multiple engines** — switch between Stockfish and Lc0 (or any UCI engine)
-  from a dropdown; syzygy tablebase support
-- **LLM coach chat** — chat panel backed by [ollama](https://ollama.com). Each
-  message automatically carries the current FEN, move history, and the live
-  engine lines as context. Quick-prompt buttons for common questions
-  ("Why is this best?", "Rate last move", "Plans?")
-- **Position setup** — start from the initial position or paste any FEN
-- **Move list** — click any move to jump; playing a different move from a past
-  position starts a new line
-- **Annotations** — lichess-style right-click circles and right-drag arrows
-  (Shift/Alt/Ctrl for red/blue/yellow)
-- **Themes** — dark/light UI and multiple board color schemes, persisted
-  across sessions
-
-## Requirements
-
-- Python 3.11+
-- One or more [UCI](https://en.wikipedia.org/wiki/Universal_Chess_Interface)
-  engines, e.g. [Stockfish](https://stockfishchess.org/) and/or
-  [Lc0](https://lczero.org/) (Lc0 also needs a network file)
-- [ollama](https://ollama.com) running locally with at least one model pulled
-  (optional — the analysis board works without it)
-- Optional: [syzygy tablebases](https://syzygy-tables.info/) for perfect
-  endgame evaluation
+A chess analysis board that teaches you how to think about a position. It runs
+entirely on your computer: Stockfish does the calculating, and a small language
+model in [ollama](https://ollama.com) puts the findings into plain English.
 
 ## Quick start
 
+You need Python 3.11+ and, for the coach's explanations,
+[ollama](https://ollama.com).
+
 ```bash
+ollama pull gemma4:e4b      # or a smaller model, see below
 git clone <this-repo>
-cd chess-gui
-
-python3 -m venv .venv
-.venv/bin/pip install fastapi 'uvicorn[standard]' python-chess httpx
-
-cp config.example.json config.json
-# edit config.json — point it at your engine binaries
-
-./run.sh          # → open http://localhost:8000
+cd chess-analysis-gui
+python run.py               # opens http://127.0.0.1:8000
 ```
+
+The first start installs the Python packages into `.venv` and, if you have no
+Stockfish, downloads the official release into `engines/`. There is no build
+step and no Node. Without ollama you still get the board, engine, game review,
+puzzles and the facts the coach would have used.
+
+## What you can do
+
+- **Explain last move.** What happened, why, what was better, and a question to
+  ask yourself during your next game.
+- **Ask anything**, such as "why not Nf3?". Moves you name are analysed too.
+- **Think first.** Say what your opponent threatens, which checks and captures
+  you have and what you would play. Then see what you missed.
+- **Game review.** Import a PGN, find the mistakes and see accuracy for both
+  sides.
+- **Train.** Your mistakes come back as puzzles, spaced further apart each time
+  you solve them.
+- Variations, PGN import and export, arrows (right-drag), keyboard navigation.
+
+## How the coach avoids making things up
+
+Small models cannot read a chess board reliably, so they are not asked to.
+
+1. Stockfish analyses the position before and after the move.
+2. The program works out the facts: what is attacked or undefended, forks,
+   pins, threats, captures in the main line, king safety, pawn structure.
+3. The model only explains those facts.
+4. The answer is checked, and moves that are illegal or pieces that are not
+   there are flagged.
+
+**It can still be wrong.** The check catches invented moves and pieces, not bad
+reasoning. Open "What the engine and the program found" under any answer to see
+exactly what the model was given.
+
+## Choosing a model
+
+Any ollama model works; pick one in the coach panel. You can also use an
+OpenAI-compatible server such as llama.cpp or LM Studio. Set `llm_url` in
+`config.json` (or the `CHESS_LLM_URL` environment variable) and its models
+appear in the same list:
+
+```json
+{ "llm_url": "http://127.0.0.1:8080/v1" }
+```
+ To compare the ones you
+have on your own hardware:
+
+```bash
+.venv/bin/python scripts/eval_models.py     # writes eval-report.md
+```
+
+On a laptop with a 6 GB GPU, `gemma4:e4b` (the default) answered in about 11
+seconds and `gemma4:e2b` in about 6.
 
 ## Configuration
 
-Everything lives in `config.json` (gitignored; start from
-`config.example.json`):
+None is required. To change engine paths, search depth or the ollama address,
+copy `config.example.json` to `config.json`. `OLLAMA_URL` and `STOCKFISH_PATH`
+environment variables also work.
 
-```json
-{
-  "ollama_url": "http://localhost:11434",
-  "default_model": "gemma4:e4b",
-  "multipv": 5,
-  "engines": {
-    "stockfish": {
-      "label": "Stockfish",
-      "path": "/usr/bin/stockfish",
-      "options": { "Threads": "auto", "Hash": 1024, "SyzygyPath": "/path/to/syzygy" }
-    },
-    "lc0": {
-      "label": "Lc0",
-      "path": "/usr/local/bin/lc0",
-      "options": { "WeightsFile": "/path/to/network.pb.gz" }
-    }
-  }
-}
+Puzzles and progress are stored in `data/coach.db`.
+
+## Running it on a server
+
+The app has **no login**, so only expose it to a network you trust. Name the
+address you will type in the browser, or requests are refused:
+
+```bash
+CHESS_ALLOWED_HOSTS=192.168.1.20 python run.py --host 0.0.0.0 --no-browser
 ```
 
-- **engines** — any number of UCI engines; the dropdown in the UI is built
-  from this map. `options` are passed straight to the engine (unsupported
-  options are filtered out); `"Threads": "auto"` means "all cores minus two".
-- **default_model / ollama_url** — chat settings; the model dropdown is
-  populated from whatever models your ollama instance has pulled.
-  `OLLAMA_URL` env var overrides `ollama_url`.
-- **multipv** — number of engine lines shown.
-- Host/port live in `run.sh`.
+## Development
 
-## Architecture
-
-```
-static/            frontend — plain HTML/CSS/JS, no build step, no framework
-  index.html       three-column layout: board · analysis+moves · chat
-  app.js           board rendering, drag & drop, shapes, WebSocket client, chat
-  style.css        themes via CSS variables
-  pieces/          cburnett piece SVGs (lichess)
-server.py          FastAPI backend
-  /api/state       stateless position/move validation (python-chess)
-  /ws              WebSocket streaming live MultiPV engine analysis
-  /api/chat        streams ollama responses, injecting FEN + moves + engine
-                   lines into the system prompt
-  /api/engines     lists configured engines (drives the UI dropdown)
-  /api/models      lists available ollama models
-config.json        engines, ollama, and analysis settings (see Configuration)
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
 ```
 
-Design notes for extending:
+```
+chess_coach/
+  app.py       HTTP and WebSocket API
+  facts.py     what is true about a position
+  review.py    grading moves and games
+  coach.py     facts and prompts for each question
+  verify.py    checking the model's answer
+  llm.py       ollama client
+  engine.py    UCI engine processes
+  store.py     puzzles (SQLite)
+static/        plain HTML, CSS and JavaScript modules
+```
 
-- The server is **stateless** — the client owns the game (start FEN + UCI move
-  list) and sends it with each request, so features like variation trees, PGN
-  import/export, or multi-board support only need frontend + one endpoint each.
-- Engine processes are **spawned lazily and kept alive**; each new position
-  cancels the previous analysis task. Adding engines is pure configuration.
-- The LLM layer is **prompt-based** (see `build_system_prompt`) — swapping
-  ollama for any OpenAI-compatible endpoint is a small change in `/api/chat`.
+## Licence
 
-## Ideas / roadmap
-
-- PGN import & export
-- Variation trees instead of single-line history
-- Opening book / opening explorer panel
-- Per-move accuracy annotations (blunder/mistake/inaccuracy)
-- Engine-vs-engine or play-vs-engine mode
-
-## Notes
-
-- GPU-backed Lc0 and ollama share VRAM — if memory is tight, analyze with
-  Stockfish while chatting.
-- Piece graphics are the *cburnett* set from
-  [lichess](https://github.com/lichess-org/lila) (CC0 / GPL-compatible
-  licensing per upstream).
+GPL-3.0-or-later. The board is
+[chessground](https://github.com/lichess-org/chessground) (GPL-3.0) and the
+pieces are Colin Burnett's cburnett set, both as used by lichess.

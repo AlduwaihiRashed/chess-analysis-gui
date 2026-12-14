@@ -1,22 +1,18 @@
 {
   "ollama_url": "http://localhost:11434",
+  "llm_url": null,
   "default_model": "gemma4:e4b",
-  "multipv": 5,
+  "multipv": 4,
+  "coach_depth": 18,
+  "coach_time": 3.0,
+  "review_depth": 16,
+  "review_time": 0.6,
+  "num_ctx": 4096,
   "engines": {
     "stockfish": {
       "label": "Stockfish",
       "path": "/usr/bin/stockfish",
-      "options": {
-        "Threads": "auto",
-        "Hash": 1024
-      }
-    },
-    "lc0": {
-      "label": "Lc0",
-      "path": "/usr/local/bin/lc0",
-      "options": {
-        "WeightsFile": "/path/to/network.pb.gz"
-      }
+      "options": { "Threads": "auto", "Hash": 256 }
     }
   }
 }
