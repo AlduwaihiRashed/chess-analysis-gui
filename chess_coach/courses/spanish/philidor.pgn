@@ -1,0 +1,65 @@
+1. e4 e5 2. Nf3
+d6 {[name=Philidor Defence] Black defends e5 with a pawn, which is solid but passive.}
+3. d4 {Takes the centre and challenges e5.}
+Nf6 {[name=Hanham Variation] Black develops and attacks e4.}
+4. Nc3 {Defends e4 and develops.}
+Nbd7 {Black develops and defends e5.}
+5. Bc4 {Develops and eyes f7.}
+Be7 {Black develops the bishop.}
+6. O-O {Castles.}
+O-O {Black castles.}
+7. Qe2 {Prepares Rd1 and keeps the centre.}
+c6 {Black defends e5 with a pawn.}
+8. a4 {Stops ...b5 and gains space.} *
+
+1. e4 e5 2. Nf3 d6 3. d4
+exd4 {[name=Philidor: 3...exd4] Black takes the pawn and releases the tension.}
+4. Nxd4 {Recaptures.}
+Nf6 {Black develops and attacks e4.}
+5. Nc3 {Defends e4 and develops.}
+Be7 {Black develops.}
+6. Be2 {Prepares to castle.}
+O-O {Black castles.}
+7. O-O {Castles.}
+Re8 {Black adds pressure on e4.}
+8. Bf3 {Defends e4 and develops.} *
+
+1. e4 e5 2. Nf3 d6 3. d4
+Bg4 {[trap] Black pins the knight and aims to take it and ruin White's pawns.}
+4. dxe5 {Takes the pawn and opens the d-file.}
+Bxf3 {Black takes the knight.}
+5. Qxf3 {Recaptures with the queen, which is now active.}
+dxe5 {Black takes the pawn.}
+6. Bc4 {Targets f7 and prepares a quick attack.}
+Nf6 {Black develops and attacks the e4-pawn.}
+7. Qb3 {Attacks f7 and b7 at once.}
+Qe7 {Black defends f7 but leaves b7.}
+8. Nc3 {Develops and prepares Bg5.}
+c6 {Black stops Nb5 and prepares to develop.}
+9. Bg5 {Pins the knight to the queen.}
+b5 {Black attacks the bishop.}
+10. Nxb5 {A bold sacrifice that opens Black's king.}
+cxb5 {Black takes the knight.}
+11. Bxb5+ {Check, and the bishop attacks the king.}
+Nbd7 {Black blocks the check.}
+12. O-O-O {Brings the rook to the d-file with a huge attack.}
+Rd8 {Black defends d7.}
+13. Rxd7 {Removes the defender.}
+Rxd7 {Black takes.}
+14. Rd1 {Adds more pressure.}
+Qe6 {Black defends.}
+15. Bxd7+ {Another sacrifice.}
+Nxd7 {Black takes.}
+16. Qb8+ {The famous queen sacrifice.}
+Nxb8 {Black takes the queen.}
+17. Rd8# {Checkmate.} *
+
+1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. Nc3
+Nxe4 {[trap] [name=Philidor: 4...Nxe4 Trap] Black hopes for ...d5 to fork the knights, which is a well-known trick in other openings.}
+5. Nxe4 {Takes the knight.}
+d5 {Black attacks the knight on e4 and the pawn on d4.}
+6. Ng3 {The knight retreats and keeps the extra piece.}
+e4 {Black attacks the knight on f3.}
+7. Ne5 {The knight lands on a great central square.}
+Bd6 {Black attacks the knight.}
+8. c4 {Challenges the centre and keeps the extra piece.} *

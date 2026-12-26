@@ -1,0 +1,96 @@
+1. e4 e5 2. Nf3 Nc6 3. Bb5
+Nf6 {[name=Berlin Defence] Black ignores the pin and counter-attacks e4, accepting a very solid but slightly passive game.}
+4. O-O {Castles and lets Black take on e4, because the pawn will cost Black time.}
+Nxe4 {Black takes the pawn, which is the whole point of the Berlin.}
+5. d4 {Opens the centre and attacks the knight, so Black must decide what to do with it.}
+Nd6 {The knight retreats to the best square, hitting the bishop on b5.}
+6. Bxc6 {Wins the doubled pawns if Black recaptures.}
+dxc6 {Black takes with the pawn, opening the bishop and queen.}
+7. dxe5 {Attacks the knight again and wins the e5-pawn back.}
+Nf5 {The knight jumps to a safe square and is ready to attack the queen.}
+8. Qxd8+ {Forces the queens off, leaving White with a healthier structure in the ending.}
+Kxd8 {[name=Berlin Endgame] Black cannot castle any more, but the king is safe with the queens off.}
+9. Nc3 {Develops a piece and prepares to pressure Black's kingside pawns.}
+Ke8 {The king steps back to safety and connects the rooks.}
+10. h3 {Takes away g4 from Black's bishop and prepares to build up with Bg5.}
+a5 {Black takes space and prepares ...Bb4.}
+11. Re1 {Supports the e5-pawn, which is what holds White's advantage together.}
+Bb4 {Pins the knight and aims at the c3-knight.}
+12. Bd2 {Defends the c3-knight and develops the last minor piece.}
+Be6 {Develops the last minor piece and guards c6.}
+13. Rad1 {Takes the open d-file and the better endgame.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 9. Nc3
+Bd7 {Black delays moving the king and develops.}
+10. h3 {Stops ...Bg4 and prepares Bg5.}
+h6 {Black stops the bishop from going to g5.}
+11. b3 {Prepares Bb2 and a slow, safe build up.}
+Kc8 {Black walks the king to the queenside, where it is safe.}
+12. Bb2 {Puts the bishop on the long diagonal.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4
+Be7 {Black develops first and keeps the knight where it is.}
+6. Qe2 {Pins the knight against the king, forcing it to move.}
+Nd6 {The knight retreats and attacks the bishop.}
+7. Bxc6 {Trades the bishop for the knight to double Black's pawns.}
+bxc6 {Black recaptures with the b-pawn, but the structure is damaged.}
+8. dxe5 {Wins the knight's square and attacks it again.}
+Nb7 {The knight retreats to b7 and heads for c5.}
+9. Nc3 {Develops the knight and prepares to bring a rook to the d-file.}
+O-O {Black castles at last.}
+10. Re1 {Supports e5 and puts pressure on the e-file.}
+Nc5 {The knight heads for an active post.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O
+d6 {[name=Berlin: 4...d6] Black avoids the main line and defends e5 directly.}
+5. d4 {Strikes in the centre while the e5-pawn is only defended by a pawn.}
+exd4 {Black takes the pawn.}
+6. Nxd4 {The knight recaptures in the centre.}
+Bd7 {Black unpins and develops.}
+7. Nxc6 {Trades off the knight to double Black's pawns.}
+bxc6 {Black recaptures with the b-pawn.}
+8. Ba4 {Keeps the bishop on a good diagonal, rather than trading and releasing the pin.}
+Be7 {Black develops the bishop and prepares to castle.}
+9. Re1 {Builds on the e-file and protects the e4-pawn.}
+O-O {Black castles at last.}
+10. h3 {A useful move to avoid a pin on the f3 square.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O
+Be7 {[name=Berlin: 4...Be7] Black develops quietly, and the game often transposes to a Closed Spanish.}
+5. Re1 {Defends e4, which stops Black from ever taking the pawn.}
+d6 {Black solidly defends e5.}
+6. c3 {Prepares d4 and gives the bishop the c2 square.}
+a6 {Black asks the bishop what it wants.}
+7. Ba4 {Keeps the pin and avoids an exchange.}
+b5 {Black drives the bishop back.}
+8. Bc2 {The bishop keeps its diagonal toward the kingside.}
+Bg4 {Black pins the knight on f3.}
+9. h3 {Asks the bishop what it wants.}
+Bh5 {The bishop keeps the pin.}
+10. d3 {Solid, and avoids opening the centre while Black's pieces are active.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O
+Nd4 {[name=Berlin: 4...Nd4] Black attacks the f3-knight, hoping to trade it, but loses time with the same piece.}
+5. Nxd4 {Trades the knight and takes advantage of Black's loose pieces.}
+exd4 {Black takes back with the pawn.}
+6. e5 {Gains space and kicks the f6-knight.}
+Nd5 {The knight goes to the centre.}
+7. d3 {Supports e5 and the centre.}
+c6 {Black attacks the bishop.}
+8. Bc4 {The bishop attacks the knight on d5.}
+d6 {Black challenges e5.}
+9. Bxd5 {Trades off the strong knight.}
+cxd5 {Black recaptures.}
+10. Bf4 {Develops the last minor piece to a good diagonal.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4
+Nxd4 {[trap] [name=Berlin: 5...Nxd4 Trap] Black takes a pawn with the other knight, which pins down his own e4-knight.}
+6. Nxd4 {White takes the knight.}
+exd4 {Black takes back, which opens the e-file.}
+7. Re1 {Attacks the knight on e4, which is in danger because of the bishop on b5.}
+f5 {Black defends the knight with a pawn.}
+8. f3 {Attacks the knight again.}
+Bb4 {Black counter-attacks the rook on e1.}
+9. c3 {Challenges the bishop and keeps the pressure.}
+Ba5 {The bishop retreats.}
+10. fxe4 {White wins the knight on e4, since Black can't hold it any longer.} *

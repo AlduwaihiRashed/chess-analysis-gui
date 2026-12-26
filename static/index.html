@@ -16,6 +16,7 @@
   <nav class="tabs">
     <button id="tabAnalyze" class="active">Analyze</button>
     <button id="tabTrain">Train <span id="dueBadge" class="badge" hidden></span></button>
+    <button id="tabCourses">Courses</button>
   </nav>
   <span class="spacer"></span>
   <button id="btnImport">Import PGN / FEN</button>
@@ -31,8 +32,11 @@
 
 <div id="banner" class="banner" hidden></div>
 
+<section id="courseHome" class="course-home" hidden></section>
+
 <main class="layout">
   <section class="board-col">
+    <div id="variationChip" class="chip" hidden></div>
     <div class="board-wrap">
       <div class="eval-bar" id="evalBar" title="Who is winning">
         <div class="eval-fill" id="evalFill"></div>
@@ -51,7 +55,40 @@
       <button id="btnFlip" title="Flip board (f)">⇅</button>
       <button id="btnNew">New game</button>
     </div>
+    <div class="nav" id="courseNav" hidden>
+      <button id="cBack" title="Previous move (←)">◀ Back</button>
+      <button id="cAuto" title="Play or pause the variation (space)">▶ Play</button>
+      <button id="cNext" title="Next move (→)">Next ▶</button>
+      <button id="cOff" class="accent" title="Return to the last position in the course" hidden>↩ Back to the course</button>
+      <button id="cHint" title="Show a hint (h)">Hint</button>
+      <button id="cRestart">Restart</button>
+      <button id="cFlip" title="Flip board (f)">⇅</button>
+      <button id="cStop">Stop</button>
+    </div>
     <div id="status" class="status"></div>
+  </section>
+
+  <section class="side-col" id="courseSide" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="courseTitle">Course</h2>
+        <button id="courseBack">All courses</button>
+      </div>
+      <div class="pad">
+        <div class="bar big"><div id="courseFill"></div></div>
+        <div id="coursePercent" class="note"></div>
+        <button id="courseNext" class="accent"></button>
+        <div id="courseHint" class="note"></div>
+      </div>
+    </div>
+    <div class="panel" id="explorePanel" hidden>
+      <div class="panel-head"><h2 id="exploreTitle">Moves</h2><button id="exploreBack" hidden>Back to the course</button></div>
+      <div id="exploreBody" class="pad choices"></div>
+    </div>
+    <div class="panel grow">
+      <div class="panel-head"><h2>Chapters</h2></div>
+      <div id="chapterList" class="chapters"></div>
+    </div>
   </section>
 
   <section class="side-col" id="analyzeSide">
@@ -119,6 +156,13 @@
       <button type="submit" id="send" class="accent">Send</button>
     </form>
     <label class="check deep"><input type="checkbox" id="deep"> Let the model think longer (slower)</label>
+  </section>
+  <section class="coach-col panel" id="courseChat" hidden>
+    <div class="panel-head">
+      <h2>Course chat</h2>
+      <span id="stageLabel" class="note"></span>
+    </div>
+    <div id="courseMessages" class="chat"></div>
   </section>
 </main>
 

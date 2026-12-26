@@ -1,0 +1,69 @@
+1. e4 e5 2. Nf3 Nc6 3. Bb5
+d6 {[name=Old Steinitz Defence] Black defends e5 with a pawn, which is solid but a bit passive.}
+4. d4 {Strikes at the centre, which the bishop on b5 is ready to support.}
+Bd7 {Black unpins the knight.}
+5. Nc3 {Develops and defends e4.}
+Nf6 {Develops and attacks e4.}
+6. O-O {Castles and prepares to meet any trade of bishop for knight.}
+Be7 {Black prepares to castle.}
+7. Re1 {Protects e4 so that the centre can open with ease.}
+exd4 {Black releases the tension.}
+8. Nxd4 {Recaptures and takes the centre.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4
+exd4 {Black takes the pawn immediately.}
+5. Nxd4 {Recaptures in the centre.}
+Bd7 {Black unpins.}
+6. Nc3 {Develops and defends e4.}
+Nf6 {Develops and attacks e4.}
+7. O-O {Castles.}
+Be7 {Black develops.}
+8. Nxc6 {Trades the knight to double the pawns after the recapture.}
+Bxc6 {Black takes back with the bishop.}
+9. Bxc6+ {Trades off the bishop.}
+bxc6 {Black recaptures, doubling the pawns.}
+10. f4 {Takes space and prepares a kingside attack.}
+O-O {Black castles.}
+11. b3 {Prepares Bb2 and keeps the centre secure.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4
+d6 {[name=Steinitz Deferred] Black plays ...d6 after the bishop retreats.}
+5. c3 {Prepares d4 and gives the bishop a retreat on c2.}
+Bd7 {Black unpins the knight.}
+6. d4 {Takes the centre.}
+g6 {Black prepares a fianchetto.}
+7. O-O {Castles.}
+Bg7 {Black develops the bishop.}
+8. h3 {A useful waiting move.}
+Nf6 {Black develops.}
+9. Re1 {Protects e4.}
+O-O {Black castles.}
+10. Bc2 {The bishop leaves the a4-square.}
+Re8 {Black adds pressure on e4.}
+11. Nbd2 {Develops and protects e4.}
+b5 {Black gains space on the queenside.}
+12. Nf1 {Reroutes the knight to the kingside.}
+exd4 {Black opens the centre.}
+13. cxd4 {Recaptures.}
+Nb4 {Black attacks the bishop.}
+14. Bb1 {Retreats and keeps the bishop on the diagonal.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4
+Qd7 {[trap] [name=Steinitz: 4...Qd7 Trap] The queen defends the knight on c6, but it also steps onto the diagonal of the bishop.}
+5. d5 {A pawn attacks the knight that is pinned against the queen.}
+Nf6 {Black ignores the attack and develops.}
+6. Nc3 {Develops and keeps the pin, so the knight cannot move without losing the queen.}
+h6 {Black makes a waiting move.}
+7. dxc6 {Takes the pinned knight.}
+bxc6 {Black takes back, but White has won a piece for a pawn.}
+8. Bd3 {Keeps the extra piece and develops.} *
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 Bd7 5. Nc3 Nf6 6. O-O
+Nxe4 {[trap] [name=Steinitz: 6...Nxe4 Trap] Black takes the pawn, hoping that ...d5 will fork the knight and win it back.}
+7. Nxe4 {White takes the knight.}
+d5 {Black attacks the knight with the pawn.}
+8. Nc5 {The knight steps away and attacks the bishop on d7 at the same time.}
+Bxc5 {Black takes the knight.}
+9. dxc5 {White recaptures and is a piece ahead after the exchanges.}
+Qe7 {Black defends the pawn on e5.}
+10. Re1 {Piles up on the e-file.} *

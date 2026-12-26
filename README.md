@@ -32,7 +32,51 @@ puzzles and the facts the coach would have used.
   sides.
 - **Train.** Your mistakes come back as puzzles, spaced further apart each time
   you solve them.
+- **Courses.** Learn an opening repertoire like a course: watch each variation
+  with a comment on every move, test yourself with hints, then prove you
+  remember it with no hints after a break. See [Courses](#courses).
 - Variations, PGN import and export, arrows (right-drag), keyboard navigation.
+
+## Courses
+
+Open the **Courses** tab and pick a course. The first one, *The Spanish Game*,
+is a White repertoire: a compact answer to every other reply to 1.e4, the
+sidelines after 1.e4 e5 2.Nf3, and the Ruy Lopez in depth, including the
+mistakes Black makes and how to punish them.
+
+Every variation (one line from the start to its end) goes through three steps,
+and the progress bar counts each of them:
+
+1. **Learn.** The variation plays through by itself, with a comment on every
+   move. Pause it at any point, or just move a piece for either side, to see
+   what happens: the course tells you if that is another variation, a rare line,
+   or a mistake, and what the engine thinks. A list of the possible moves is
+   always at hand, and *Explore* lets you walk the whole opening tree.
+2. **Test.** You play it yourself. The opponent now chooses its own replies,
+   like a real one would. Hints are allowed.
+3. **Memorize.** The same, with no hints and no mistakes. It only unlocks six
+   hours after you passed the test, so a course cannot be finished in one
+   sitting. Come back later and show what stuck.
+
+The chat on the right comments on every opponent move, on good and bad moves
+you make, and on rare lines the course does not teach. A chip above the board
+names the variation as soon as it is clear which one you are in. Progress is
+stored in `data/coach.db`.
+
+### Writing a course
+
+A course is a folder in `chess_coach/courses/` with a `course.json` and one PGN
+per chapter. See [chess_coach/courses/README.md](chess_coach/courses/README.md).
+Courses can be for White or for Black. Check what you wrote with Stockfish:
+
+```bash
+python scripts/check_course.py spanish
+```
+
+The courses are written by hand, not by the language model, so every comment is
+fixed text. The check catches illegal moves, too-long comments and lines that
+the engine thinks are bad, but it cannot tell whether an explanation is right.
+Read a course before you trust it.
 
 ## How the coach avoids making things up
 

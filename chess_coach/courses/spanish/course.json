@@ -1,0 +1,122 @@
+{
+  "id": "spanish",
+  "title": "The Spanish Game",
+  "side": "white",
+  "description": "A complete White repertoire built around 1.e4: a compact answer to every other first move, the sidelines after 1.e4 e5 2.Nf3, and the Spanish Game in depth, including the traps Black falls into.",
+  "chapters": [
+    {
+      "id": "sicilian",
+      "title": "vs Sicilian: Alapin",
+      "group": "After 1.e4 (not 1...e5)",
+      "file": "sicilian.pgn"
+    },
+    {
+      "id": "french",
+      "title": "vs French: Advance",
+      "group": "After 1.e4 (not 1...e5)",
+      "file": "french.pgn"
+    },
+    {
+      "id": "caro-kann",
+      "title": "vs Caro-Kann: Exchange",
+      "group": "After 1.e4 (not 1...e5)",
+      "file": "caro_kann.pgn"
+    },
+    {
+      "id": "pirc",
+      "title": "vs Pirc / Modern",
+      "group": "After 1.e4 (not 1...e5)",
+      "file": "pirc.pgn"
+    },
+    {
+      "id": "scandinavian",
+      "title": "vs Scandinavian",
+      "group": "After 1.e4 (not 1...e5)",
+      "file": "scandinavian.pgn"
+    },
+    {
+      "id": "petrov",
+      "title": "vs Petrov",
+      "group": "After 1.e4 e5 2.Nf3",
+      "file": "petrov.pgn"
+    },
+    {
+      "id": "philidor",
+      "title": "vs Philidor",
+      "group": "After 1.e4 e5 2.Nf3",
+      "file": "philidor.pgn"
+    },
+    {
+      "id": "latvian",
+      "title": "vs Latvian (2...f5)",
+      "group": "After 1.e4 e5 2.Nf3",
+      "file": "latvian.pgn"
+    },
+    {
+      "id": "ruy-closed",
+      "title": "Closed Main Line",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_closed.pgn"
+    },
+    {
+      "id": "ruy-open",
+      "title": "Open: 5...Nxe4",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_open.pgn"
+    },
+    {
+      "id": "ruy-exchange",
+      "title": "Exchange Variation",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_exchange.pgn"
+    },
+    {
+      "id": "ruy-sidelines",
+      "title": "Arkhangelsk, Anti-Marshall & 4...b5",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_morphy_sidelines.pgn"
+    },
+    {
+      "id": "ruy-berlin",
+      "title": "vs Berlin",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_berlin.pgn"
+    },
+    {
+      "id": "ruy-classical",
+      "title": "vs Classical",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_classical.pgn"
+    },
+    {
+      "id": "ruy-bird",
+      "title": "vs Bird",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_bird.pgn"
+    },
+    {
+      "id": "ruy-schliemann",
+      "title": "vs Schliemann",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_schliemann.pgn"
+    },
+    {
+      "id": "ruy-steinitz",
+      "title": "vs Steinitz",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_steinitz.pgn"
+    },
+    {
+      "id": "ruy-smyslov",
+      "title": "vs Smyslov",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_smyslov.pgn"
+    },
+    {
+      "id": "ruy-cozio",
+      "title": "vs Cozio",
+      "group": "The Spanish: 3.Bb5",
+      "file": "ruy_cozio.pgn"
+    }
+  ]
+}

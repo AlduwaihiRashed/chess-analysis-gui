@@ -1,0 +1,37 @@
+1. e4 {White claims the centre and opens lines for the queen and the f1-bishop.}
+e5 {Black claims the same space and keeps the position symmetrical.}
+2. Nf3 {Develops a piece and attacks the e5-pawn.}
+Nf6 {[name=Petrov Defence] Instead of defending e5, Black counter-attacks the e4-pawn.}
+3. Nxe5 {Taking the pawn is the critical reply, because the knight is safe for now.}
+d6 {Black kicks the knight away before taking on e4, which is the only safe move order.}
+(3... Nxe4 {[trap] [name=Petrov: the Greedy Capture] Grabbing the pawn at once walks into a trap on the e-file.}
+4. Qe2 {Attacks the knight, and the e-file is about to open with a discovered check.}
+Qe7 {Black defends the knight, but the queens face each other.}
+(4... Nf6 {[trap] Retreating the knight opens the e-file for White's queen.}
+5. Nc6+ {A discovered check from the queen, and the knight also attacks the black queen.}
+Qe7 {Black has to block the check.}
+6. Nxe7 {The knight takes the queen, and White is simply a queen up.})
+5. Qxe4 {The knight on e5 blocks the e-file, so Black's queen cannot take back.}
+d6 {Black attacks the knight on e5, hoping to win the piece back.}
+6. d4 {Defends the knight on e5 and takes the centre.}
+dxe5 {Black wins the knight back, so the pieces are level again.}
+7. dxe5 {White recaptures and ends a clean pawn up with the better centre.})
+4. Nf3 {Retreats the knight to its best square and attacks the e4-pawn from behind.}
+Nxe4 {Now taking the pawn is safe, and material is level again.}
+5. d4 {Takes the centre and prepares to develop the bishop and castle.}
+d5 {Black supports the knight and blocks the centre.}
+6. Bd3 {Develops the bishop toward the kingside and eyes the knight on e4.}
+Be7 {[name=Petrov Main Line] Black develops and prepares to castle.}
+7. O-O {Castles early, because the king is safe and the rook joins the e-file.}
+Nc6 {Black adds pressure on d4 and prepares to challenge the centre.}
+8. Re1 {Puts the rook on the open file against the knight on e4.}
+Bg4 {Pins the f3-knight against the queen and adds pressure on d4.}
+9. c3 {Supports d4 and prepares to meet any ...f5 with strong play.}
+f5 {Black protects the knight on e4 and keeps it in the centre.}
+10. Qb3 {Hits the b7-pawn and the d5-pawn at once, so Black must find a precise reply.})
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4
+Nxf2 {[trap] [name=Petrov: the Fork Trap] Black tries to fork the queen and the rook, but the e-file is open.}
+6. Qe2+ {Check along the open e-file.}
+Be7 {Black blocks the check.}
+7. Qxf2 {White takes the knight and is a piece ahead.} *

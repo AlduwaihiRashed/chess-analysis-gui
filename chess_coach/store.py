@@ -25,6 +25,12 @@ class Store:
                     due REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
                     UNIQUE (fen, played))"""
             )
+            db.execute(
+                """CREATE TABLE IF NOT EXISTS course_progress (
+                    course TEXT NOT NULL, line TEXT NOT NULL,
+                    learn_at REAL, test_at REAL, memorize_at REAL,
+                    PRIMARY KEY (course, line))"""
+            )
 
     def _db(self):
         db = sqlite3.connect(self.path)
@@ -76,3 +82,17 @@ class Store:
             "learned": sum(row["box"] >= 3 for row in rows),
             "weaknesses": weaknesses.most_common(6),
         }
+
+    def course_rows(self, course: str) -> dict[str, dict]:
+        with self._db() as db:
+            rows = db.execute("SELECT * FROM course_progress WHERE course = ?", (course,)).fetchall()
+        return {row["line"]: dict(row) for row in rows}
+
+    def course_mark(self, course: str, line: str, stage: str, when: float) -> None:
+        if stage not in ("learn", "test", "memorize"):
+            raise ValueError(f"Unknown stage: {stage}")
+        with self._db() as db, db:
+            db.execute("INSERT OR IGNORE INTO course_progress (course, line) VALUES (?, ?)", (course, line))
+            # Keep the first time a stage was passed: the memorize delay counts from it.
+            db.execute(f"UPDATE course_progress SET {stage}_at = COALESCE({stage}_at, ?) "
+                       "WHERE course = ? AND line = ?", (when, course, line))

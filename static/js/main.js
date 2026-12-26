@@ -1,6 +1,7 @@
 import { get, send, stream } from "./api.js";
 import * as board from "./board.js";
 import { ask, clearChat, isBusy } from "./coach.js";
+import * as courses from "./course.js";
 import { openThinkForm } from "./think.js";
 import * as tree from "./tree.js";
 
@@ -294,16 +295,24 @@ async function answerPuzzle(uci) {
 
 function setMode(next) {
   if (thinking) { thinking.close(); thinking = null; }
+  const was = mode;
   mode = next;
   const training = mode === "train";
+  const inCourses = mode === "courses";
+  if (was === "courses" && !inCourses) courses.leave();
+  document.body.classList.toggle("course-mode", inCourses);
   $("tabTrain").classList.toggle("active", training);
-  $("tabAnalyze").classList.toggle("active", !training);
+  $("tabAnalyze").classList.toggle("active", mode === "analyze");
+  $("tabCourses").classList.toggle("active", inCourses);
   $("trainSide").hidden = !training;
-  $("analyzeSide").hidden = training;
+  $("analyzeSide").hidden = mode !== "analyze";
   // The coach's buttons refer to the analysis board, not to the puzzle.
   document.querySelector(".quick").hidden = training;
   $("chatForm").hidden = training;
-  if (training) {
+  if (inCourses) {
+    analyse();
+    courses.enter().catch((err) => status(err.message, true));
+  } else if (training) {
     analyse();
     nextPuzzle().catch((err) => status(err.message, true));
   } else {
@@ -420,11 +429,17 @@ $("btnFlip").onclick = () => $("evalBar").classList.toggle("flipped", board.flip
 $("btnNew").onclick = () => load(tree.newGame());
 $("tabAnalyze").onclick = () => setMode("analyze");
 $("tabTrain").onclick = () => setMode("train");
+$("tabCourses").onclick = () => setMode("courses");
 $("btnReview").onclick = reviewGame;
 $("engineOn").onchange = analyse;
 
 document.addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea, select, dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (mode === "courses") {
+    if (courses.key(e)) e.preventDefault();
+    else if (e.key === "f") $("cFlip").click();
+    return;
+  }
   const actions = {
     ArrowLeft: back, ArrowRight: forward, f: () => $("btnFlip").click(),
     Home: () => go(game.root), End: () => go(tree.lastOf(game.current)),

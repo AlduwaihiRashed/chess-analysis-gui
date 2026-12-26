@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import time
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
@@ -14,7 +15,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import coach, facts, games, grading, llm
+from . import coach, course, facts, games, grading, llm
 from .config import ROOT, load_config
 from .engine import Engines
 from .review import review_game, review_move
@@ -23,6 +24,7 @@ from .store import Store
 cfg = load_config()
 engines = Engines(cfg.engines)
 store = Store(cfg.data_dir)
+library = course.Library()
 
 
 @asynccontextmanager
@@ -274,6 +276,98 @@ async def train_answer(req: Answer):
     return {"solved": solved, "grade": result.grade, "san": result.san,
             "best": result.best_san, "best_uci": result.best.uci(), "days": days,
             "tags": json.loads(puzzle["tags"])}
+
+
+# ------------------------------------------------------------------ courses
+
+
+def find_course(course_id: str) -> course.Course:
+    try:
+        return library.get(course_id)
+    except course.CourseError as exc:
+        raise ValueError(str(exc)) from exc
+
+
+@app.get("/api/courses")
+def list_courses():
+    return {"courses": [course.summary_json(c, store.course_rows(c.id))
+                        for c in library.courses().values()]}
+
+
+@app.get("/api/courses/{course_id}")
+def get_course(course_id: str):
+    found = find_course(course_id)
+    return course.summary_json(found, store.course_rows(found.id))
+
+
+@app.get("/api/courses/{course_id}/{chapter_id}")
+def get_chapter(course_id: str, chapter_id: str):
+    found = find_course(course_id)
+    chapter = next((c for c in found.chapters if c.id == chapter_id), None)
+    if chapter is None:
+        return error("No such chapter.", 404)
+    return course.chapter_json(found, chapter, store.course_rows(found.id))
+
+
+class StageResult(BaseModel):
+    line: str
+    stage: str
+    hints: int = 0
+    mistakes: int = 0
+
+
+@app.post("/api/courses/{course_id}/progress")
+def course_progress(course_id: str, req: StageResult):
+    found = find_course(course_id)
+    if req.line not in {line.key for line in found.lines}:
+        return error("No such variation.", 404)
+    rows = store.course_rows(found.id)
+    accepted, reason = course.judge_stage(rows.get(req.line), req.stage, req.hints, req.mistakes)
+    if accepted:
+        store.course_mark(found.id, req.line, req.stage, time.time())
+        rows = store.course_rows(found.id)
+    return {"accepted": accepted, "reason": reason,
+            "course": course.summary_json(found, rows),
+            "line": {"done": course.stages_done(rows.get(req.line)),
+                     "memorize_in": round(course.memorize_wait(rows.get(req.line), time.time()))}}
+
+
+class MoveCheck(Position):
+    uci: str
+
+
+@app.post("/api/courses/grade")
+async def grade_course_move(req: MoveCheck):
+    """Rate a move the course does not contain, for either side.
+
+    Says how good the move is, who is better afterwards and what a good reply
+    would be, so the chat can say something honest about it.
+    """
+    _, board, _ = games.replay(req.start_fen, req.moves)
+    move = chess.Move.from_uci(req.uci)
+    if move not in board.legal_moves:
+        return error("Illegal move.")
+    san = board.san(move)
+    after = board.copy()
+    after.push(move)
+    result = {"san": san, "uci": req.uci, "grade": None, "eval": None, "reply": None,
+              "reply_uci": None, "best": None}
+    if after.is_checkmate():
+        return {**result, "grade": "best", "eval": "checkmate"}
+    if not engines.specs or after.is_game_over():
+        return {**result, "eval": "a draw" if after.is_game_over() else None}
+    limits = {"depth": 12, "time": 0.35, "role": "course"}
+    best_info = (await engines.analyse(board, **limits))[0]
+    best = best_info["pv"][0]
+    reply_info = (await engines.analyse(after, **limits))[0]
+    reply = reply_info["pv"][0]
+    loss = 0.0 if move == best else max(
+        0.0, grading.win_percent(best_info["score"], board.turn)
+        - grading.win_percent(reply_info["score"], board.turn))
+    return {**result, "grade": grading.classify(loss, move == best), "loss": round(loss, 1),
+            "best": board.san(best), "best_uci": best.uci(),
+            "eval": grading.eval_text(reply_info["score"]),
+            "reply": after.san(reply), "reply_uci": reply.uci()}
 
 
 # ------------------------------------------------------------- live analysis
